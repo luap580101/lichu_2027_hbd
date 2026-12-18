@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { createTextures, drawMarker, drawTerrain, drawWorld } from './art';
+import { createTextures, drawMarker, drawTerrain, drawWorld, preloadTextures } from './art';
 import { Controls } from './input';
 import { LEVELS, groundHeight, type Level, type PlatformSpec } from './levels';
 import { Sound } from './sound';
@@ -63,6 +63,10 @@ export class Adventure extends Phaser.Scene {
     private readonly callbacks: Callbacks,
   ) {
     super('adventure');
+  }
+
+  preload() {
+    preloadTextures(this);
   }
 
   create() {

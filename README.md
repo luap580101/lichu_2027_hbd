@@ -19,7 +19,8 @@ npm run dev
 
 - `src/levels.ts`：關卡地形、間距、移動平台速度、星星和存檔點位置。
 - `src/game.ts`：移動速度、重力、跳躍速度與容錯設定。
-- `src/art.ts`：原創角色像素圖、場景及裝飾。
+- `src/assets/chipmunk-courier.png`：角色的站立、跑步及跳躍四格素材。
+- `src/art.ts`：角色影格切分、場景及裝飾。
 - `src/main.ts`：標題、關卡提示及通關祝福。
 
 ## 正式打包

@@ -1,77 +1,33 @@
 import Phaser from 'phaser';
 import type { Level, PlatformSpec } from './levels';
 
-const chipmunkPalette: Record<string, number> = {
-  o: 0x4b3028,
-  b: 0x90512f,
-  a: 0xc98446,
-  l: 0xefb778,
-  c: 0xffe2a9,
-  d: 0x6c432c,
-  p: 0xda9382,
-  w: 0xfff6dd,
-  e: 0x392b2d,
-  n: 0x2c2630,
-  s: 0x8b79cf,
-  y: 0xffd285,
-};
+const courierSheetUrl = new URL('./assets/chipmunk-courier.png', import.meta.url).href;
 
-// Custom chipmunk courier sprite. All animation frames share the same canvas.
-const chipmunk = [
-  '.............ooo............',
-  '.......ooooooadooo..oooo....',
-  '......oabaaaoooadaaoaaapao..',
-  '.....oabppbaaaaadaaaaoppaao.',
-  '.....oapppbaaaaaaaaaaoppaao.',
-  '......obppbaallaaalaaaopao..',
-  '.......ooooaallllaaalllaao..',
-  '.......oaaballwllaallwlaao..',
-  '..oooo.oaabllwweaaawweaao...',
-  '.obbbboaabllwweaallwweaoo...',
-  'oblddboaaallwweaallwwecnno..',
-  'obldddobaaacccaaaaccccnnno..',
-  'obldddobacccccccccccccccoo..',
-  'oalddbboacccccccceeccecco...',
-  '.obldddboaccccccccewccccoo..',
-  '.oblddboaoaccccccccecccoo...',
-  '..obldboaossssssssssoo......',
-  '..obldboobsbssssssyo........',
-  '...obdbobsbbaocccaaoo.......',
-  '...obbboabaccccccaacoo......',
-  '....oaboaabcccccaacaao......',
-  '.....ooooaaccccccaaoo.......',
-  '........oaabccccbaao........',
-  '.........oaaoooaaao.........',
-  '........oaaa..oaaao.........',
-  '........oooo..ooooo.........',
-];
+export function preloadTextures(scene: Phaser.Scene) {
+  if (!scene.textures.exists('courier-sheet')) scene.load.image('courier-sheet', courierSheetUrl);
+}
 
-const chipmunkRun1 = [
-  ...chipmunk.slice(0, 21),
-  '.....ooooaaccccccaaoo.......',
-  '........oaabccccbaao........',
-  '.........oaaooaooo..........',
-  '.......oaaao..oao...........',
-  '......oooo....ooo...........',
-];
+function createCourierTextures(scene: Phaser.Scene) {
+  const source = scene.textures.get('courier-sheet').getSourceImage() as CanvasImageSource;
+  const frames = [
+    { key: 'courier-idle', x: 45, y: 0, foot: 550 },
+    { key: 'courier-run-1', x: 650, y: 0, foot: 541 },
+    { key: 'courier-run-2', x: 45, y: 627, foot: 548 },
+    { key: 'courier-jump', x: 650, y: 586, foot: 550 },
+  ];
 
-const chipmunkRun2 = [
-  ...chipmunk.slice(0, 21),
-  '.....ooooaaccccccaaoo.......',
-  '........oaabccccbaao........',
-  '.........oaoooaaao..........',
-  '..........ooo..oaaao........',
-  '..........oo....ooooo.......',
-];
-
-const chipmunkJump = [
-  ...chipmunk.slice(0, 21),
-  '.....ooooaaccccccaaoo.......',
-  '........oaaabcccbaao........',
-  '........oaaaoooaaao.........',
-  '.......oooo...oooooo........',
-  '..............ooo...........',
-];
+  // The source illustration is a 2×2 sheet. Extract its four poses into aligned
+  // 80px textures with a common foot position for smooth animation and collisions.
+  for (const frame of frames) {
+    const texture = scene.textures.createCanvas(frame.key, 80, 80);
+    if (!texture) throw new Error(`Could not create courier frame: ${frame.key}`);
+    const context = texture.getContext();
+    context.imageSmoothingEnabled = true;
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(source, frame.x, frame.y, 520, 570, 4, Math.round(80 - frame.foot * 0.14), 73, 80);
+    texture.refresh();
+  }
+}
 
 function pixelTexture(scene: Phaser.Scene, key: string, rows: string[], palette: Record<string, number>) {
   const graphic = scene.add.graphics();
@@ -89,10 +45,7 @@ function pixelTexture(scene: Phaser.Scene, key: string, rows: string[], palette:
 export function createTextures(scene: Phaser.Scene) {
   if (scene.textures.exists('courier-idle')) return;
 
-  pixelTexture(scene, 'courier-idle', chipmunk, chipmunkPalette);
-  pixelTexture(scene, 'courier-run-1', chipmunkRun1, chipmunkPalette);
-  pixelTexture(scene, 'courier-run-2', chipmunkRun2, chipmunkPalette);
-  pixelTexture(scene, 'courier-jump', chipmunkJump, chipmunkPalette);
+  createCourierTextures(scene);
   pixelTexture(scene, 'star', [
     '......o......', '.....oyo.....', '.....oyo.....', '....oyyyo....',
     'oooooyyyooooo', '.oyywwyyyyo..', '..oywwyyyyo..', '...oyyyyyo...',
