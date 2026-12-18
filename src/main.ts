@@ -32,7 +32,7 @@ app.innerHTML = `
             <div class="pixel-decoration" aria-hidden="true"><i></i><b>✦</b><i></i></div>
             <div id="overlay-eyebrow" class="eyebrow">A BIRTHDAY ADVENTURE</div>
             <h2 id="overlay-title">星光快遞</h2>
-            <p id="overlay-text">穿越花園、溪谷和星空，把最閃耀的生日祝福送到 Lichu 手中。</p>
+            <p id="overlay-text">和奇奇一起穿越花園、溪谷和星空，把最閃耀的生日祝福送到 Lichu 手中。</p>
             <div id="overlay-extra" class="overlay-extra"><span>✦ 3 個世界</span><span>✦ 隨心收集星星</span></div>
             <button id="primary-action" type="button" class="primary-button" disabled>載入中…</button>
           </div>

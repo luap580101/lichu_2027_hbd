@@ -84,8 +84,10 @@ export class Adventure extends Phaser.Scene {
       return this.createPlatform(spec, this.level.ground.includes(spec));
     });
     this.player = this.physics.add.sprite(80, groundHeight(this.level, 80) - 25, 'courier-idle').setDepth(5);
+    // Anchor the new, taller artwork at the previous foot position so jumps and landings stay the same.
+    this.player.setOrigin(0.5, (this.player.height - 20) / this.player.height);
     this.player.body.setSize(25, 36, true);
-    this.player.body.setOffset(7, 4);
+    this.player.body.setOffset((this.player.width - 25) / 2, this.player.height - 36);
     this.player.body.setMaxVelocity(MOVE_SPEED, 800);
     this.physics.add.collider(this.player, platforms);
 

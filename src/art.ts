@@ -1,39 +1,76 @@
 import Phaser from 'phaser';
 import type { Level, PlatformSpec } from './levels';
 
-const foxPalette: Record<string, number> = {
-  o: 0x48344d,
-  r: 0xb56864,
-  a: 0xe49677,
-  l: 0xffc68c,
-  c: 0xffe8bc,
-  w: 0xfff8e6,
-  e: 0x49334d,
-  s: 0x9a7cdb,
-  b: 0x594c91,
+const chipmunkPalette: Record<string, number> = {
+  o: 0x4b3028,
+  b: 0x90512f,
+  a: 0xc98446,
+  l: 0xefb778,
+  c: 0xffe2a9,
+  d: 0x6c432c,
+  p: 0xda9382,
+  w: 0xfff6dd,
+  e: 0x392b2d,
+  n: 0x2c2630,
+  s: 0x8b79cf,
+  y: 0xffd285,
 };
 
-const fox = [
-  '..oo.........oo...',
-  '.orlo.......olro..',
-  '.olalo.....olalo..',
-  '.olllooooooolllo..',
-  '.olllallllallllo..',
-  '.oalllllllllllao..',
-  'oallwllllllllwllao.',
-  'oallwelloolewlllao.',
-  'oallccceeeccclllao.',
-  '.oacccceccccaalo..',
-  '..occcccccccaoo...',
-  '...ossssssssso....',
-  '..osbsssssssso....',
-  '..obbbssaaaoooo...',
-  '..oaallaaaaolaoo..',
-  '..oalllllloollao..',
-  '..oalllllloalao...',
-  '...oaaaaoooolo....',
-  '...ooooooo.oo.....',
-  '...ooo.ooo........',
+// Custom chipmunk courier sprite. All animation frames share the same canvas.
+const chipmunk = [
+  '.............ooo............',
+  '.......ooooooadooo..oooo....',
+  '......oabaaaoooadaaoaaapao..',
+  '.....oabppbaaaaadaaaaoppaao.',
+  '.....oapppbaaaaaaaaaaoppaao.',
+  '......obppbaallaaalaaaopao..',
+  '.......ooooaallllaaalllaao..',
+  '.......oaaballwllaallwlaao..',
+  '..oooo.oaabllwweaaawweaao...',
+  '.obbbboaabllwweaallwweaoo...',
+  'oblddboaaallwweaallwwecnno..',
+  'obldddobaaacccaaaaccccnnno..',
+  'obldddobacccccccccccccccoo..',
+  'oalddbboacccccccceeccecco...',
+  '.obldddboaccccccccewccccoo..',
+  '.oblddboaoaccccccccecccoo...',
+  '..obldboaossssssssssoo......',
+  '..obldboobsbssssssyo........',
+  '...obdbobsbbaocccaaoo.......',
+  '...obbboabaccccccaacoo......',
+  '....oaboaabcccccaacaao......',
+  '.....ooooaaccccccaaoo.......',
+  '........oaabccccbaao........',
+  '.........oaaoooaaao.........',
+  '........oaaa..oaaao.........',
+  '........oooo..ooooo.........',
+];
+
+const chipmunkRun1 = [
+  ...chipmunk.slice(0, 21),
+  '.....ooooaaccccccaaoo.......',
+  '........oaabccccbaao........',
+  '.........oaaooaooo..........',
+  '.......oaaao..oao...........',
+  '......oooo....ooo...........',
+];
+
+const chipmunkRun2 = [
+  ...chipmunk.slice(0, 21),
+  '.....ooooaaccccccaaoo.......',
+  '........oaabccccbaao........',
+  '.........oaoooaaao..........',
+  '..........ooo..oaaao........',
+  '..........oo....ooooo.......',
+];
+
+const chipmunkJump = [
+  ...chipmunk.slice(0, 21),
+  '.....ooooaaccccccaaoo.......',
+  '........oaaabcccbaao........',
+  '........oaaaoooaaao.........',
+  '.......oooo...oooooo........',
+  '..............ooo...........',
 ];
 
 function pixelTexture(scene: Phaser.Scene, key: string, rows: string[], palette: Record<string, number>) {
@@ -52,10 +89,10 @@ function pixelTexture(scene: Phaser.Scene, key: string, rows: string[], palette:
 export function createTextures(scene: Phaser.Scene) {
   if (scene.textures.exists('courier-idle')) return;
 
-  pixelTexture(scene, 'courier-idle', fox, foxPalette);
-  pixelTexture(scene, 'courier-run-1', [...fox.slice(0, 18), '..oooo..oo.oo.....', '.ooo.....ooo......'], foxPalette);
-  pixelTexture(scene, 'courier-run-2', [...fox.slice(0, 18), '...ooo.oooooo.....', '....oo....ooo.....'], foxPalette);
-  pixelTexture(scene, 'courier-jump', [...fox.slice(0, 17), '..ooaaaaoooo......', '.oooo..oooo.......', '.oo......oo.......'], foxPalette);
+  pixelTexture(scene, 'courier-idle', chipmunk, chipmunkPalette);
+  pixelTexture(scene, 'courier-run-1', chipmunkRun1, chipmunkPalette);
+  pixelTexture(scene, 'courier-run-2', chipmunkRun2, chipmunkPalette);
+  pixelTexture(scene, 'courier-jump', chipmunkJump, chipmunkPalette);
   pixelTexture(scene, 'star', [
     '......o......', '.....oyo.....', '.....oyo.....', '....oyyyo....',
     'oooooyyyooooo', '.oyywwyyyyo..', '..oywwyyyyo..', '...oyyyyyo...',
